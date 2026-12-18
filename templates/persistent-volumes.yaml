@@ -1,7 +1,11 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
+<<<<<<< HEAD
   name: {{ .Release.Name }}-media-pv
+=======
+  name: media-pv
+>>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
 spec:
   capacity:
     storage: 1Gi
@@ -9,14 +13,22 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   hostPath:
+<<<<<<< HEAD
     path: /horilla/media-{{ .Release.Name }}
+=======
+    path: /horilla/media
+>>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
     type: DirectoryOrCreate
 
 ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
+<<<<<<< HEAD
   name: {{ .Release.Name }}-staticfiles-pv
+=======
+  name: staticfiles-pv
+>>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
 spec:
   capacity:
     storage: 500Mi
@@ -24,14 +36,22 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   hostPath:
+<<<<<<< HEAD
     path: /horilla/staticfiles-{{ .Release.Name }}
+=======
+    path: /horilla/staticfiles
+>>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
     type: DirectoryOrCreate
 
 ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
+<<<<<<< HEAD
   name: {{ .Release.Name }}-postgres-pv
+=======
+  name: postgres-pv
+>>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
 spec:
   capacity:
     storage: 1Gi
@@ -39,5 +59,24 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   hostPath:
+<<<<<<< HEAD
     path: /horilla/postgres_data-{{ .Release.Name }}
+=======
+    path: /horilla/postgres_data
+    type: DirectoryOrCreate
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: redis-pv
+spec:
+  capacity:
+    storage: 500Mi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /horilla/redis_data
+>>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
     type: DirectoryOrCreate

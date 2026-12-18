@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-horilla-web-app
+  labels:
+    app: horilla-web-app
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-horilla-app
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-horilla-app
+    spec:
+      containers:
+      - image: horilla/horilla-hr:2.5.0
+        name: horilla-app-container
+        env:
+          - name: DEBUG
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: debug
+          - name: ALLOWED_HOSTS
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: allowed_hosts
+          - name: CSRF_TRUSTED_ORIGINS
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: csrf_origins
+          - name: DB_HOST
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: db_host
+          - name: DB_PORT
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: db_port
+          - name: HORILLA_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: horilla_env
+          - name: TIME_ZONE
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: time_zone
+          - name: SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-app-secrets
+                key: secret_key
+          - name: REDIS_URL
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-app-secrets
+                key: redis_url
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-app-secrets
+                key: database_url
+          - name: DB_INIT_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-app-secrets
+                key: db_init_password
+             
+        volumeMounts:
+          - name: staticfiles-volume
+            mountPath: /app/staticfiles
+          - name: media-volume
+            mountPath: /app/media
+      
+      volumes:
+         - name: staticfiles-volume
+           persistentVolumeClaim:
+             claimName: {{ .Release.Name }}-staticfiles-pvc
+         - name: media-volume
+           persistentVolumeClaim:
+             claimName: {{ .Release.Name }}-media-pvc  
+             

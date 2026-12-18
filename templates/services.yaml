@@ -53,6 +53,7 @@ spec:
     app: {{ .Release.Name }}-postgres-db
   type: ClusterIP
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 # ---
@@ -73,3 +74,5 @@ spec:
 #     app: {{ .Release.Name }}-horilla-nginx
 #   type: NodePort
 >>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
+=======
+>>>>>>> 0aaf342 (chore: Removed nginx service)

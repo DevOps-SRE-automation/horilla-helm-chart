@@ -49,21 +49,3 @@ spec:
   selector:
     app: {{ .Release.Name }}-postgres-db
   type: ClusterIP
-
-# ---
-# apiVersion: v1
-# kind: Service
-# metadata:
-#   labels:
-#     service: horilla-nginx-service
-#   name: {{ .Release.Name }}-nginx-service
-# spec:
-#   ports:
-#   - name: postgres
-#     port: 80 
-#     protocol: TCP
-#     targetPort: 80
-#     nodePort: {{ .Values.service.nodePort }}
-#   selector:
-#     app: {{ .Release.Name }}-horilla-nginx
-#   type: NodePort

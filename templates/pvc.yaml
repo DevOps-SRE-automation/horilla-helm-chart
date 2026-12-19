@@ -7,11 +7,7 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
-<<<<<<< HEAD
   volumeName: {{ .Release.Name }}-media-pv
-=======
-  volumeName: media-pv
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
   resources:
     requests:
       storage: "1Gi"
@@ -26,11 +22,7 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
-<<<<<<< HEAD
   volumeName: {{ .Release.Name }}-staticfiles-pv
-=======
-  volumeName: staticfiles-pv
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
   resources:
     requests:
       storage: "500Mi"
@@ -45,29 +37,7 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
-<<<<<<< HEAD
   volumeName: {{ .Release.Name }}-postgres-pv
   resources:
     requests:
       storage: "1Gi"
-=======
-  volumeName: postgres-pv
-  resources:
-    requests:
-      storage: "1Gi"
-
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: {{ .Release.Name }}-redis-data-pvc
-  
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
-  volumeName: redis-pv
-  resources:
-    requests:
-      storage: "500Mi"
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)

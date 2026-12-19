@@ -4,13 +4,8 @@
 
 service:
   type: NodePort
-<<<<<<< HEAD
-  nodePort: 30082
+  nodePort: 30080
   nodeIPAddress: 192.168.49.2 # Notice! Enter your cluster node IP address / Load balancer Ip address
-=======
-  nodePort: 300080
-  nodeIPAddress: 192.168.0.14 # Notice! Enter your cluster node IP address / Load balancer Ip address
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
 
 db:
   user: horilla_user
@@ -20,10 +15,5 @@ db:
 
 secret_key: horilla-secret-key-for-production-app
 
-<<<<<<< HEAD
-=======
-redis:
-  password: horilla_pass
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
 
 

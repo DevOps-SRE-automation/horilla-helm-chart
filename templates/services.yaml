@@ -16,25 +16,6 @@ spec:
     app: {{ .Release.Name }}-horilla-app
   type: NodePort
 
-<<<<<<< HEAD
-=======
----
-apiVersion: v1
-kind: Service
-metadata:
-  labels:
-    service: horilla-redis-service
-  name: {{ .Release.Name }}-redis-service
-spec:
-  ports:
-  - name: redis
-    port: 6379 
-    protocol: TCP
-    targetPort: 6379 
-  selector:
-    app: {{ .Release.Name }}-redis-app
-  type: ClusterIP
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
 
 ---
 apiVersion: v1
@@ -52,27 +33,3 @@ spec:
   selector:
     app: {{ .Release.Name }}-postgres-db
   type: ClusterIP
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-
-# ---
-# apiVersion: v1
-# kind: Service
-# metadata:
-#   labels:
-#     service: horilla-nginx-service
-#   name: {{ .Release.Name }}-nginx-service
-# spec:
-#   ports:
-#   - name: postgres
-#     port: 80 
-#     protocol: TCP
-#     targetPort: 80
-#     nodePort: {{ .Values.service.nodePort }}
-#   selector:
-#     app: {{ .Release.Name }}-horilla-nginx
-#   type: NodePort
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
-=======
->>>>>>> 0aaf342 (chore: Removed nginx service)

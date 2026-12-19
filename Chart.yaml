@@ -1,6 +1,6 @@
 apiVersion: v2
 name: horilla-chart
-description: A Helm chart for installing horilla-hr open source django application with postgres and redis
+description: A Helm chart for installing horilla-hr open source django application with postgresql database
 
 # A chart can be either an 'application' or a 'library' chart.
 #

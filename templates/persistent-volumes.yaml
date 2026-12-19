@@ -41,18 +41,3 @@ spec:
   hostPath:
     path: /horilla/postgres_data
     type: DirectoryOrCreate
-
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: redis-pv
-spec:
-  capacity:
-    storage: 500Mi
-  accessModes:
-    - ReadWriteMany
-  persistentVolumeReclaimPolicy: Retain
-  hostPath:
-    path: /horilla/redis_data
-    type: DirectoryOrCreate

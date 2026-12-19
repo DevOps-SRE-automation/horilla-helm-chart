@@ -41,18 +41,3 @@ spec:
   resources:
     requests:
       storage: "1Gi"
-
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: {{ .Release.Name }}-redis-data-pvc
-  
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
-  volumeName: redis-pv
-  resources:
-    requests:
-      storage: "500Mi"

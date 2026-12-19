@@ -5,11 +5,10 @@ metadata:
   labels:
     app: {{ .Release.Name }}-hr-app-cm
 data:
-  debug: "0"
-  allowed_hosts: {{ .Release.name }}-app-service
-  csrf_origins: "http://{{ .Values.nodeIPAddress }}:{{ .Values.nodePort }}"
+  debug: "1"
+  allowed_hosts: {{ .Values.service.nodeIPAddress }}
+  csrf_origins: "http://{{ .Values.service.nodeIPAddress }}:{{ .Values.service.nodePort }}"
   db_host: {{ .Release.Name }}-postgres-service
   db_port: "{{ .Values.db.port }}"
   db_name: {{ .Values.db.name }}
-  horilla_env: "production"
   time_zone: "Asia/Kolkata"

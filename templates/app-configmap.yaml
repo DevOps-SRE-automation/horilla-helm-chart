@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-horilla-app-cm
+  labels:
+    app: {{ .Release.Name }}-hr-app-cm
+data:
+  debug: "1"
+  allowed_hosts: {{ .Values.service.nodeIPAddress }}
+  csrf_origins: "http://{{ .Values.service.nodeIPAddress }}:{{ .Values.service.nodePort }}"
+  db_host: {{ .Release.Name }}-postgres-service
+  db_port: "{{ .Values.db.port }}"
+  db_name: {{ .Values.db.name }}
+  time_zone: "Asia/Kolkata"

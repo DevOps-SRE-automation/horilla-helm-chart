@@ -1,0 +1,19 @@
+# Default values for horilla-chart.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+service:
+  type: NodePort
+  nodePort: 30082
+  nodeIPAddress: 192.168.49.2 # Notice! Enter your cluster node IP address / Load balancer Ip address
+
+db:
+  user: horilla_user
+  password: horilla_pass
+  name: horilla_db
+  port: 5432
+
+secret_key: horilla-secret-key-for-production-app
+
+
+

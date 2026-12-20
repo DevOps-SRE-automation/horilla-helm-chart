@@ -1,0 +1,45 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-postgres-deployment
+  labels:
+    app: postgres-db
+    tier: db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-postgres-db
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-postgres-db
+    spec:
+      containers:
+      - name: postgres-container
+        image: postgres:16-alpine
+        env:
+          - name: POSTGRES_DB
+            valueFrom:
+              configMapKeyRef:
+                name: {{ .Release.Name }}-horilla-app-cm
+                key: db_name 
+          - name: POSTGRES_USER
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-db-secrets
+                key: user
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-db-secrets
+                key: password        
+        volumeMounts:
+          - name: postgres-data-volume
+            mountPath: /var/lib/postgresql/data
+
+      volumes:
+        - name: postgres-data-volume
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-postgres-data-pvc

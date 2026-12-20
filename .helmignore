@@ -10,10 +10,7 @@
 .hg/
 .hgignore
 .svn/
-<<<<<<< HEAD
 .md
-=======
->>>>>>> 5d4743b (Initial chart version with nginx reverse proxy)
 # Common backup files
 *.swp
 *.bak

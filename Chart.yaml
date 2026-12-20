@@ -22,3 +22,8 @@ version: 0.1.0
 # follow Semantic Versioning. They should reflect the version the forKubernetesapplication is using.
 # It is recommended to use it with quotes.
 appVersion: "2.5.0"
+icon: https://www.horilla.com/wp-content/themes/horilla-wp-theme-main/assets/images/brand/horilla-logo.png
+maintainers:
+  - name: kasali
+    email: kasaliraphael123@gmail.com
+    url: https://github.com/Md-Kasali

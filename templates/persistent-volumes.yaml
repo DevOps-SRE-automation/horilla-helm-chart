@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: media-pv
+  name: {{ .Release.Name }}-media-pv
 spec:
   capacity:
     storage: 1Gi
@@ -9,14 +9,14 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /horilla/media
+    path: /horilla/media-{{ .Release.Name }}
     type: DirectoryOrCreate
 
 ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: staticfiles-pv
+  name: {{ .Release.Name }}-staticfiles-pv
 spec:
   capacity:
     storage: 500Mi
@@ -24,14 +24,14 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /horilla/staticfiles
+    path: /horilla/staticfiles-{{ .Release.Name }}
     type: DirectoryOrCreate
 
 ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: postgres-pv
+  name: {{ .Release.Name }}-postgres-pv
 spec:
   capacity:
     storage: 1Gi
@@ -39,5 +39,5 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /horilla/postgres_data
+    path: /horilla/postgres_data-{{ .Release.Name }}
     type: DirectoryOrCreate

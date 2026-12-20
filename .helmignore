@@ -10,6 +10,7 @@
 .hg/
 .hgignore
 .svn/
+.md
 # Common backup files
 *.swp
 *.bak

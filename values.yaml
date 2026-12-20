@@ -4,7 +4,7 @@
 
 service:
   type: NodePort
-  nodePort: 30080
+  nodePort: 30082
   nodeIPAddress: 192.168.49.2 # Notice! Enter your cluster node IP address / Load balancer Ip address
 
 db:

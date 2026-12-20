@@ -21,12 +21,14 @@ spec:
           command:
             - sh
             - -c
-            - chown -R 1000:1000 /app/staticfiles
+            - chown -R 1000:1000 /app/staticfiles /app/media
           securityContext:
             runAsUser: 0
           volumeMounts:
             - name: staticfiles-volume
               mountPath: /app/staticfiles
+            - name: media-volume
+              mountPath: /app/media
       containers:
         - image: horilla/horilla-hr:2.5.0
           name: horilla-app-container

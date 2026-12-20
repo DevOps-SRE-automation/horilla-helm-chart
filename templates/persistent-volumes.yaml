@@ -26,7 +26,6 @@ spec:
   hostPath:
     path: /horilla/staticfiles-{{ .Release.Name }}
     type: DirectoryOrCreate
-
 ---
 apiVersion: v1
 kind: PersistentVolume
